@@ -4,7 +4,7 @@ A native Markdown editor for macOS. Open a folder, edit your files, and read the
 
 **macOS 14+** · **Early development (0.1.0)** · [MIT license](LICENSE)
 
-[Build from source](#build-from-source) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Build from source](#build-from-source) · [Contributing](CONTRIBUTING.md)
 
 ## Working with Plainleaf
 
@@ -44,10 +44,8 @@ It compiles the same Swift sources and tests using SwiftPM and produces an ad-ho
 
 ## Try it out
 
-Open this repository with **File → Open Project…**, select `README.md`, and switch to split view. Open [the roadmap](docs/ROADMAP.md) in another tab to see how task lists render.
+Open this repository with **File → Open Project…**, select `README.md`, and switch to split view. Open [CONTRIBUTING.md](CONTRIBUTING.md) in another tab to see how numbered lists render.
 
 ## Development
 
 Plainleaf uses SwiftUI for layout, AppKit and TextKit 2 for editing and preview, and [swift-markdown](https://github.com/swiftlang/swift-markdown) for parsing.
-
-See the [architecture](docs/ARCHITECTURE.md), [product requirements](docs/PRODUCT.md), and [verification notes](docs/VERIFICATION.md). The [ideas list](docs/IDEAS.md) is in Russian and includes proposals under discussion.

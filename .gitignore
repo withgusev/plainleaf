@@ -11,3 +11,6 @@ xcuserdata/
 .env.*
 *.p12
 *.key
+
+# Local documentation
+/docs/
