@@ -1,0 +1,39 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+  A00000000000000000000001 = {isa = PBXProject; attributes = {LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700;}; buildConfigurationList = A00000000000000000000010; compatibilityVersion = "Xcode 16.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = A00000000000000000000002; productRefGroup = A00000000000000000000003; projectDirPath = ""; projectRoot = ""; targets = (A00000000000000000000004, A00000000000000000000005); packageReferences = (A00000000000000000000020); };
+  A00000000000000000000002 = {isa = PBXGroup; children = (A00000000000000000000006, A00000000000000000000007, A00000000000000000000003); sourceTree = "<group>"; };
+  A00000000000000000000003 = {isa = PBXGroup; children = (A00000000000000000000008, A00000000000000000000009); name = Products; sourceTree = "<group>"; };
+  A00000000000000000000004 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000011; buildPhases = (A00000000000000000000030, A00000000000000000000031, A00000000000000000000032); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A00000000000000000000006); name = Plainleaf; packageProductDependencies = (A00000000000000000000021); productName = Plainleaf; productReference = A00000000000000000000008; productType = "com.apple.product-type.application"; };
+  A00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000012; buildPhases = (A00000000000000000000033, A00000000000000000000034, A00000000000000000000035); buildRules = (); dependencies = (A00000000000000000000023); fileSystemSynchronizedGroups = (A00000000000000000000007); name = PlainleafTests; productName = PlainleafTests; productReference = A00000000000000000000009; productType = "com.apple.product-type.bundle.unit-test"; };
+  A00000000000000000000006 = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A00000000000000000000024); path = Sources/Plainleaf; sourceTree = "<group>"; };
+  A00000000000000000000007 = {isa = PBXFileSystemSynchronizedRootGroup; path = Tests/PlainleafTests; sourceTree = "<group>"; };
+  A00000000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Plainleaf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  A00000000000000000000009 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = PlainleafTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+  A00000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000040, A00000000000000000000041); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A00000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000042, A00000000000000000000043); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A00000000000000000000012 = {isa = XCConfigurationList; buildConfigurations = (A00000000000000000000044, A00000000000000000000045); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A00000000000000000000020 = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/swiftlang/swift-markdown.git"; requirement = {kind = exactVersion; version = 0.7.3;}; };
+  A00000000000000000000021 = {isa = XCSwiftPackageProductDependency; package = A00000000000000000000020; productName = Markdown; };
+  A00000000000000000000022 = {isa = PBXBuildFile; productRef = A00000000000000000000021; };
+  A00000000000000000000023 = {isa = PBXTargetDependency; target = A00000000000000000000004; targetProxy = A00000000000000000000025; };
+  A00000000000000000000024 = {isa = PBXFileSystemSynchronizedBuildFileExceptionSet; membershipExceptions = (Info.plist); target = A00000000000000000000004; };
+  A00000000000000000000025 = {isa = PBXContainerItemProxy; containerPortal = A00000000000000000000001; proxyType = 1; remoteGlobalIDString = A00000000000000000000004; remoteInfo = Plainleaf; };
+  A00000000000000000000030 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000031 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000022); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000032 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000033 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000034 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000035 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A00000000000000000000040 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; DEBUG_INFORMATION_FORMAT = dwarf;}; name = Debug; };
+  A00000000000000000000041 = {isa = XCBuildConfiguration; buildSettings = {MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O";}; name = Release; };
+  A00000000000000000000042 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.plainleaf.editor; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = Sources/Plainleaf/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";}; name = Debug; };
+  A00000000000000000000043 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.plainleaf.editor; PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = Sources/Plainleaf/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; ENABLE_APP_SANDBOX = NO; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";}; name = Release; };
+  A00000000000000000000044 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.plainleaf.tests; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Plainleaf.app/Contents/MacOS/Plainleaf"; BUNDLE_LOADER = "$(TEST_HOST)";}; name = Debug; };
+  A00000000000000000000045 = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_BUNDLE_IDENTIFIER = org.plainleaf.tests; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Manual; CODE_SIGN_IDENTITY = "-"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Plainleaf.app/Contents/MacOS/Plainleaf"; BUNDLE_LOADER = "$(TEST_HOST)";}; name = Release; };
+ };
+ rootObject = A00000000000000000000001;
+}

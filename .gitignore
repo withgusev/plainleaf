@@ -1,0 +1,13 @@
+.DS_Store
+build/
+.build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local design drafts and environment settings
+/generated_images/
+.env
+.env.*
+*.p12
+*.key
