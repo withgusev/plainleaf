@@ -6,6 +6,8 @@ import ImageIO
 struct MarkdownRenderer {
     let fontSize: CGFloat
     let baseURL: URL
+    var typography = TypographySettings()
+    private static let headingEnd = NSAttributedString.Key("Plainleaf.headingEnd")
     private typealias Attributes = [NSAttributedString.Key: Any]
 
     func render(_ source: String) -> NSAttributedString {
@@ -15,10 +17,11 @@ struct MarkdownRenderer {
         return result
     }
 
-    private func attributes(size: CGFloat? = nil, mono: Bool = false, bold: Bool = false, indent: CGFloat = 0, quote: Bool = false, spacing: CGFloat = 7) -> Attributes {
+    private func attributes(size: CGFloat? = nil, mono: Bool = false, bold: Bool = false, indent: CGFloat = 0, quote: Bool = false, spacing: CGFloat = 7, before: CGFloat = 0) -> Attributes {
         let size = size ?? fontSize
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 3; style.paragraphSpacing = spacing
+        style.paragraphSpacingBefore = before
         style.headIndent = indent; style.firstLineHeadIndent = indent
         return [.font: mono ? NSFont.monospacedSystemFont(ofSize: size, weight: bold ? .semibold : .regular) : NSFont.systemFont(ofSize: size, weight: bold ? .semibold : .regular),
                 .foregroundColor: quote ? NSColor.secondaryLabelColor : NSColor.labelColor,
@@ -34,9 +37,17 @@ struct MarkdownRenderer {
         let attrs = attributes(indent: indent, quote: quote)
         switch node {
         case let heading as Heading:
-            let size = fontSize * [1.8, 1.5, 1.28, 1.16, 1.08, 1.0][max(0, min(5, heading.level - 1))]
-            let h = attributes(size: size, bold: true, indent: indent, quote: quote, spacing: 12)
-            inlineChildren(heading, into: out, attrs: h); append("\n", to: out, h)
+            let index = max(0, min(5, heading.level - 1))
+            let size = fontSize * [1.8, 1.5, 1.28, 1.16, 1.08, 1.0][index]
+            let spacing = typography.headings[index]
+            // TextKit adds the previous paragraph's trailing space to this leading space.
+            let previous = out.length > 0 ? out.attribute(Self.headingEnd, at: out.length - 1, effectiveRange: nil) as? Int : nil
+            let before = out.length == 0 ? 0 : max(0, spacing.before - (previous ?? 0))
+            var h = attributes(size: size, bold: true, indent: indent, quote: quote,
+                               spacing: CGFloat(spacing.after), before: CGFloat(before))
+            inlineChildren(heading, into: out, attrs: h)
+            h[Self.headingEnd] = spacing.after
+            append("\n", to: out, h)
         case let paragraph as Paragraph:
             inlineChildren(paragraph, into: out, attrs: attrs); append("\n", to: out, attrs)
         case let code as CodeBlock:

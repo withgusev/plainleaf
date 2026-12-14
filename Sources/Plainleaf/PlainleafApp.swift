@@ -49,13 +49,11 @@ import AppKit
             }
         }
         Settings {
-            Form {
-                Slider(value: $fontSize, in: 10...32, step: 1) {
-                    Text("Editor font size: \(Int(fontSize)) pt")
-                }
-                Button("Reset to Default") { fontSize = 15 }
+            TabView {
+                TypographyView(fontSize: $fontSize)
+                    .tabItem { Label("Typography", systemImage: "textformat") }
             }
-            .padding(24).frame(width: 360)
+            .fixedSize()
         }
     }
 }

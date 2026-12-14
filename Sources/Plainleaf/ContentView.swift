@@ -225,7 +225,8 @@ private struct DocumentView: View {
     @ObservedObject var workspace: Workspace
     let fontSize: Double
     @State private var rendered = NSAttributedString(string: "")
-    private struct PreviewKey: Equatable { let text: String; let url: URL; let fontSize: Double; let mode: EditorMode }
+    @AppStorage(TypographySettings.key) private var typography = TypographySettings()
+    private struct PreviewKey: Equatable { let text: String; let url: URL; let fontSize: Double; let mode: EditorMode; let typography: TypographySettings }
     var body: some View {
         VStack(spacing: 0) {
             HStack {
@@ -268,13 +269,13 @@ private struct DocumentView: View {
             .font(.caption).foregroundStyle(.secondary)
             .padding(.horizontal, 12).padding(.vertical, 6)
         }
-        .task(id: PreviewKey(text: document.text, url: document.url, fontSize: fontSize, mode: document.mode)) {
+        .task(id: PreviewKey(text: document.text, url: document.url, fontSize: fontSize, mode: document.mode, typography: typography)) {
             guard document.mode != .source else { return }
             if document.mode == .split {
                 try? await Task.sleep(for: .milliseconds(160))
                 guard !Task.isCancelled else { return }
             }
-            rendered = MarkdownRenderer(fontSize: fontSize, baseURL: document.url.deletingLastPathComponent()).render(document.text)
+            rendered = MarkdownRenderer(fontSize: fontSize, baseURL: document.url.deletingLastPathComponent(), typography: typography).render(document.text)
         }
     }
     private var source: some View {
